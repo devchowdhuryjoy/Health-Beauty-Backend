@@ -35,7 +35,7 @@ class ProductController extends Controller
                 'id' => $product->id,
                 'name' => $product->name,
                 'category' => $product->category,
-                // ✅ full image url
+                // full image url
                 'image' => $product->image
                     ? url('storage/' . $product->image)
                     : null,
@@ -58,7 +58,7 @@ class ProductController extends Controller
             'image'    => 'required|image|mimes:jpg,jpeg,png,webp|max:2048',
         ]);
 
-        // ✅ image upload
+        // image upload
         $imagePath = $request->file('image')->store('products', 'public');
 
         $product = Product::create([

@@ -37,4 +37,12 @@ class OrderController extends Controller
 
         return response()->json($order);
     }
+
+    public function index(Request $request)
+    {
+        // 'items' is the correct relation name in Order model
+        $orders = Order::with('items.product')->get();
+
+        return response()->json($orders);
+    }
 }
